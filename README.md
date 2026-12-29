@@ -25,9 +25,14 @@ Website, live CMS Admin Portal, and admissions enquiry platform for **IIT Academ
 
 ### Admin Portal (`Sign in` → `?page=admin`)
 - **Unified Sign-In Screen** — Clean single-column enterprise sign-in (`HttpOnly`, `SameSite=Lax` cookie session via Flask backend, rate-limited at `10/min`).
-- **Local Preview Login** (when PostgreSQL is offline):
-  - Admin Portal: `admin@gmail.com` / `demo@123`
-  - Student Portal: `student@gmail.com` / `demo@123`
+### Demo Sign-In Credentials (Local Preview)
+
+| Role | Email | Password | Opens |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@gmail.com` | `demo@123` | Admin Control Panel (`Dashboard`) |
+| **Student** | `student@gmail.com` | `demo@123` | Student Portal (`My Portal`) |
+
+*(Used automatically when PostgreSQL is not yet connected. Remove the temporary `DEMO_ACCOUNTS` block in `frontend/src/components/sections/AdminPage.jsx` before going live in production.)*
 - **Full-Screen Light/Crimson Admin Shell** — Deep crimson architectural glass sidebar with all **12 homepage section tabs** in exact scroll order plus a central **`Buttons & Links`** manager:
   - `Overview`, `Masterclass`, `Corporate`, `Resources`
   - `Hero`, `Courses` *(Add / Edit / Delete)*, `Key Features`, `Projects` *(5 slots, strict `1280×720 .webp`)*, `Outcomes`, `Why IIT` *(Bento visuals editable)*, `AI Edge` *(icon selector + tools marquee)*, `Careers` *(isometric color/icon/skills/courses)*, `Partners` *(add extra partners + strict `.webp` logo upload)*, `Admissions` *(orbital tooltips, phone prefix, status options)*, `FAQ`, **`Buttons & Links`**, and `Footer & Contact` *(column headings, socials, copyright — no timing line)*.
