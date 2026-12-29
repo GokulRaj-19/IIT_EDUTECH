@@ -1,40 +1,45 @@
 # IIT Academy — Inovate Solution Technology (K.Puthur, Madurai)
 
-Website and admissions enquiry portal for **IIT Academy** (Education Wing of **Inovate Solution Technology**), built with **React (Vite + Tailwind CSS)**, **Python Flask**, and **PostgreSQL**.
+Website, live CMS Admin Portal, and admissions enquiry platform for **IIT Academy** (Education Wing of **Inovate Solution Technology**), built with **React (Vite + Tailwind CSS v4)**, **Python Flask**, and **PostgreSQL**.
 
 ---
 
 ## Key Features
 
-### Public Website
-- **Hero & Programs Marquee** — Tagline, dual CTAs (`Explore Courses`, `Admissions`), and continuous horizontal marquee of all 21 courses.
-- **After-Hero Highlights & Demo Strip** — Sharp 3-pillar summary and understated admissions banner.
-- **Courses (`#courses`)** — Numbered hairline matrix showcasing 21 courses with expandable list and in-app detail modal.
-- **Projects (`#projects`)** — Alternating editorial showcase of real-world software systems with photo frames and detail modals.
-- **Outcomes (`#outcomes`)** — Interactive expanding horizontal panels over a light architectural office background.
-- **Why IIT (`#why-iit`)** — Clean 2×2 enterprise pillar matrix.
-- **Careers (`#careers`)** — Open 3-column overview of target roles and readiness support.
-- **Admissions (`#admissions`)** — 2-column split card with 3-step enrollment process and validated **Talk to Our Advisor** form.
-- **FAQ (`#faq`)** — Categorized accordion with `Expand all` / `Collapse all` (all collapsed by default) and callback bar.
-- **Smart Navigation** — Non-sticky hero navbar at the top, switching to a fixed section-jump navbar with live **scroll-spy** highlighting as you scroll.
-- **Dedicated Pages** — `Masterclass / Workshops`, `Corporate`, individual `Course` pages, and `Admin Portal` (`?page=admin`).
-- **Validated Enquiry Modal** — Live `onBlur` validation, phone sanitization, all 21 courses in the dropdown, and zero auto-selected defaults.
+### Public Website (Full Scroll Flow)
+- **Hero & Programs Marquee** — Eyebrow tagline, headline with crimson highlight, dual CTAs (`Explore Courses`, `Admissions`), and continuous horizontal marquee synced live with the 21 courses.
+- **After-Hero Highlights** — Crisp 3-pillar summary strip directly below the hero.
+- **Top Trending Courses (`#trending-courses`)** — 7-column quick-scan grid with **21 custom multi-color inline brand logo SVGs** (zero external CDN dependency), synced live with Admin Courses.
+- **Courses (`#courses`)** — Varde-inspired **curved panoramic course reel** with infinite bidirectional swipe (trackpad, touch, or mouse drag) plus smooth auto-gliding motion and in-app Course Details modal.
+- **Key Features (`#key-features`)** — 6-pillar grid (*Expert Trainers*, *Real-Time Projects*, *IST Certification*, *Affordable Fees*, *Flexible Learning*, *Career Support*) on a light architectural glass backdrop + floating **Upskill CTA** card.
+- **Projects (`#projects`)** — Tight **50 / 50 editorial spotlight diptych** with framed preview image, floating white card over crimson glass, inline **`←` / `01 / 05` / `→`** switcher, and architecture details modal.
+- **Outcomes (`#outcomes`)** — 4 **rounded expanding photo cards** (*Build*, *Practice*, *Verify*, *Launch*), each with its own unique matte-white & crimson architectural glass render and direct section navigation links (`#projects`, `#courses`, `#why-iit`, `#careers`).
+- **Why IIT (`#why-iit`)** — Compact **Asymmetric Bento Grid** featuring workflow pipeline stages, crimson glass build terminal strip, verification checklist, and mentor feedback cards.
+- **Modern Engineering Edge / AI Edge (`#ai-edge`)** — Deep crimson glass band with 4 crisp white feature cards and a continuous **Tools you’ll learn with us** marquee (does not pause on hover).
+- **Careers (`#careers`)** — Interactive **stacked 3D isometric layers** (*Full Stack*, *Backend & Cloud*, *Data & AI*, *UI/UX*, *Mobile*, *QA*) with editable focus skill chips, matching course links, and spotlight CTA.
+- **Our Patrons & Partners (`#partners`)** — Crisp 7×3 logo grid displaying **21 organisations associated with IST** (with support for adding new partners via WebP upload).
+- **Admissions (`#admissions`)** — 2-column split card featuring a **crimson orbital frosted-glass skill ring**, 3-step admission process, and validated **Talk to Our Advisor** form synced live with Admin Courses.
+- **FAQ (`#faq`)** — Categorized accordion (4 categories, all collapsed by default) with `Expand all` / `Collapse all` and callback banner.
+- **Smart Navigation & Footer** — Dynamic navbar (`HOME` link appears on sub-pages, live **scroll-spy** highlighting, **`Sign in` → `Dashboard` / `My Portal`** state switching) and 5-column white footer synced with Admin Contact Info.
+- **Dedicated Pages & Modals** — `Masterclass / Workshops`, `Corporate`, individual `Course` pages, `Sign in` / `Admin Portal` (`?page=admin`), `Ask IIT` widget, and validated `EnquiryModal`.
 
-### Admin Control Panel (`Login` → `?page=admin`)
-- Session-based admin login (`HttpOnly`, `SameSite=Lax` cookie, rate-limited at `10/min`).
-- KPI summary bar (`Total`, `New`, `Contacted`, `Enrolled`).
-- Searchable & status-filterable enquiries table.
-- Side drawer to inspect details, update status (`new` | `contacted` | `enrolled` | `closed`), save private follow-up notes, or delete spam.
-- One-click **CSV Export** for filtered enquiries.
-- Built-in **Preview Mode (Sample Data)** to review the full dashboard before connecting PostgreSQL.
-- Config-gated **SMTP Email Notification** hook (`backend/app/services/mailer.py`) that activates automatically when SMTP credentials are added to `backend/.env`.
+### Admin Portal (`Sign in` → `?page=admin`)
+- **Unified Sign-In Screen** — Clean single-column enterprise sign-in (`HttpOnly`, `SameSite=Lax` cookie session via Flask backend, rate-limited at `10/min`).
+- **Local Preview Login** (when PostgreSQL is offline):
+  - Admin Portal: `admin@gmail.com` / `demo@123`
+  - Student Portal: `student@gmail.com` / `demo@123`
+- **Full-Screen Light/Crimson Admin Shell** — Deep crimson architectural glass sidebar with all **12 homepage section tabs** in exact scroll order plus a central **`Buttons & Links`** manager:
+  - `Overview`, `Masterclass`, `Corporate`, `Resources`
+  - `Hero`, `Courses` *(Add / Edit / Delete)*, `Key Features`, `Projects` *(5 slots, strict `1280×720 .webp`)*, `Outcomes`, `Why IIT` *(Bento visuals editable)*, `AI Edge` *(icon selector + tools marquee)*, `Careers` *(isometric color/icon/skills/courses)*, `Partners` *(add extra partners + strict `.webp` logo upload)*, `Admissions` *(orbital tooltips, phone prefix, status options)*, `FAQ`, **`Buttons & Links`**, and `Footer & Contact` *(column headings, socials, copyright — no timing line)*.
+- **Consistent Editing UX** — Uppercase fields auto-format, non-course list slots use **Clear / Undo / Restore Defaults**, and changes persist cleanly via `localStorage` until connected to PostgreSQL.
+- **Optional SMTP Email Notifier** (`backend/app/services/mailer.py`) — Activates automatically when SMTP credentials are added to `backend/.env`.
 
 ---
 
 ## Project Structure
 
 ```text
-IIT_EDU/
+IIT_EDUTECH/
 ├── backend/
 │   ├── app/
 │   │   ├── routes/
@@ -50,26 +55,38 @@ IIT_EDU/
 │   │   ├── seed.py              # Idempotent curriculum seed script
 │   │   └── __init__.py          # Flask app factory (create_app)
 │   ├── tests/
-│   │   └── test_api.py          # Pytest suite (runs on in-memory SQLite)
+│   │   └── test_api.py          # Pytest suite (6/6 passing on in-memory SQLite)
 │   ├── .env.example             # Environment variable template
 │   ├── create_admin.py          # Creates/updates admin login from .env
 │   ├── requirements.txt
 │   └── run.py                   # Dev server entrypoint (port 5000)
 ├── frontend/
 │   ├── public/
-│   │   ├── projects/            # Project preview photos
-│   │   └── outcomes-bg.jpg      # Background image for Outcomes & Admissions
+│   │   ├── admin-red-bg.jpg             # Deep crimson architectural glass background
+│   │   ├── outcomes-crimson-glass.jpg   # Outcomes 01 Build & Courses reel
+│   │   ├── outcomes-practice.jpg        # Outcomes 02 Practice & Key Features backdrop
+│   │   ├── outcomes-verify.jpg          # Outcomes 03 Verify
+│   │   ├── outcomes-launch.jpg          # Outcomes 04 Launch
+│   │   ├── partners/                    # partner-01.png .. partner-21.png
+│   │   └── projects/
+│   │       └── hospital-management.jpg  # Default project preview image
 │   ├── src/
 │   │   ├── api/client.js        # Fetch helpers + admin API client
 │   │   ├── components/
 │   │   │   ├── hero/            # HeroSection.jsx
 │   │   │   ├── layout/          # Header.jsx, Footer.jsx
 │   │   │   ├── modals/          # EnquiryModal, SyllabusModal, SearchModal, AskIITWidget
-│   │   │   └── sections/        # Curriculum, Projects, Outcomes, WhyIIT, Careers, Admissions, FAQ, AdminPage, Workshops, Corporate, CoursePage
-│   │   ├── context/             # CurriculumContext.jsx (routing & state)
+│   │   │   └── sections/        # AfterHeroBand, TrendingCoursesSection, CurriculumSection,
+│   │   │                        # KeyFeaturesSection, ProjectsSection, OutcomesSection,
+│   │   │                        # WhyIITSection, AIFluentSection, CareersSection,
+│   │   │                        # PartnersSection, AdmissionsSection, FAQSection,
+│   │   │                        # AdminPage, AdminDashboard, StudentPage,
+│   │   │                        # WorkshopsPage, CorporatePage, CoursePage
+│   │   ├── context/             # CurriculumContext.jsx (live CMS state & routing)
 │   │   ├── data/                # istCourses.js, fallbackCurriculum.js
+│   │   ├── hooks/               # useModalFocus.js
 │   │   ├── App.jsx
-│   │   ├── index.css            # Tailwind v4 theme tokens & marquee animation
+│   │   ├── index.css            # Tailwind v4 theme tokens & marquee animations
 │   │   └── main.jsx
 │   └── package.json
 ├── database/
@@ -108,7 +125,7 @@ npm install
 npm run dev
 ```
 
-The frontend uses built-in fallback curriculum data so all public pages and the Admin Dashboard **Preview Mode** work immediately even before PostgreSQL is connected.
+The frontend runs smoothly with built-in fallback data and `localStorage` persistence even before PostgreSQL is connected.
 
 ---
 
@@ -143,7 +160,8 @@ cd backend
 .\.venv\Scripts\python.exe create_admin.py
 ```
 
-3. Restart the Flask server. Form submissions will now persist to PostgreSQL, email notifications will fire automatically (if SMTP is filled in), and admins can sign in via the navbar **`Login`** button.
+3. Remove the temporary local `DEMO_ACCOUNTS` fallback in `frontend/src/components/sections/AdminPage.jsx` once real PostgreSQL auth is active.
+4. Restart the Flask server. Form submissions will persist to PostgreSQL and trigger SMTP notifications automatically if configured.
 
 ---
 
@@ -168,7 +186,7 @@ cd backend
 
 ## Testing & Production Build
 
-### Backend Tests (no live PostgreSQL required — uses in-memory SQLite)
+### Backend Tests (in-memory SQLite — no live PostgreSQL required)
 
 ```powershell
 cd backend
@@ -184,8 +202,7 @@ npm run build
 
 ---
 
-## Adding Project Photos
+## Media & Asset Guidelines
 
-Drop real project screenshots into `frontend/public/projects/` and reference them in `PROJECTS` inside `frontend/src/components/sections/ProjectsSection.jsx`. Currently populated images:
-- `frontend/public/projects/hospital-management.jpg`
-- `frontend/public/projects/student-activity.jpg`
+- **Project Previews:** Upload **WebP (`.webp`)**, **`1280×720 px`**, max **`2 MB`** via **Dashboard → Projects**.
+- **Partner Logos:** Upload **WebP (`.webp`)**, max **`1 MB`**, transparent or white background recommended via **Dashboard → Partners**.
