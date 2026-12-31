@@ -31,7 +31,6 @@ const SECTION_NAV_ITEMS = [
   { label: 'Projects', id: 'projects' },
   { label: 'Outcomes', id: 'outcomes' },
   { label: 'Why IIT', id: 'why-iit' },
-  { label: 'Careers', id: 'careers' },
   { label: 'Admissions', id: 'admissions' },
   { label: 'FAQ', id: 'faq' },
 ];

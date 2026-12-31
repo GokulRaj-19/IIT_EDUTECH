@@ -11,15 +11,6 @@ function LinkedInIcon({ className }) {
   );
 }
 
-function YouTubeIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
-    </svg>
-  );
-}
-
 function InstagramIcon({ className }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -32,7 +23,6 @@ function InstagramIcon({ className }) {
 
 const SOCIAL_META = [
   { key: 'linkedin', label: 'LinkedIn', icon: LinkedInIcon },
-  { key: 'youtube', label: 'YouTube', icon: YouTubeIcon },
   { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
   { key: 'whatsapp', label: 'WhatsApp', icon: MessageCircle },
   { key: 'website', label: 'Website', icon: Globe },
@@ -312,8 +302,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Row (cleared from Ask IIT button) */}
-        <div className="mt-10 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 sm:pr-28">
+        {/* Bottom Copyright Row (cleared from bottom-right WhatsApp Us button) */}
+        <div className="mt-10 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 sm:pr-36">
           <span>
             &copy; {new Date().getFullYear()} {contactInfo.copyright || 'IIT Academy · Inovate Solution Technology'}
           </span>

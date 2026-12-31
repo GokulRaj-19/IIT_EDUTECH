@@ -3,8 +3,15 @@
 @theme {
   --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Primary: Refined Crimson Red */
   --color-brand: #D32F2F;
   --color-brand-dark: #B71C1C;
+  --color-brand-soft: #FEF2F2;
+  /* Secondary: Warm Golden Yellow (non-neon, WCAG-accessible with #111111 ink) */
+  --color-accent: #F5B400;
+  --color-accent-dark: #D99B00;
+  --color-accent-soft: #FFF8E1;
+  --color-accent-ink: #8A5A00;
   --color-surface-tint: #F8FAFC;
 }
 
@@ -45,4 +52,65 @@ html {
   .animate-marquee-always {
     animation: none;
   }
+}
+
+@keyframes step-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-step-progress {
+  transform-origin: left center;
+  animation: step-progress 4s linear forwards;
+}
+
+/* Global warm golden yellow effect on buttons & CTA links */
+button.bg-brand,
+a.bg-brand,
+button.bg-accent,
+a.bg-accent,
+button.bg-\[\#111111\],
+a.bg-\[\#111111\] {
+  border: 1px solid rgba(245, 180, 0, 0.75);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+button.bg-brand:hover:not(:disabled),
+a.bg-brand:hover,
+button.bg-accent:hover:not(:disabled),
+a.bg-accent:hover,
+button.bg-\[\#111111\]:hover:not(:disabled),
+a.bg-\[\#111111\]:hover {
+  border-color: #F5B400;
+  box-shadow: 0 6px 20px rgba(245, 180, 0, 0.45);
+}
+
+button.bg-brand:focus-visible,
+a.bg-brand:focus-visible,
+button.bg-accent:focus-visible,
+a.bg-accent:focus-visible,
+button.bg-\[\#111111\]:focus-visible,
+a.bg-\[\#111111\]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(245, 180, 0, 0.45);
+}
+
+/* Subtle warm golden yellow accent on bordered/secondary buttons */
+button.border:not(.bg-brand):not(.bg-accent):not(.bg-\[\#111111\]) {
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+button.border:not(.bg-brand):not(.bg-accent):not(.bg-\[\#111111\]):hover:not(:disabled) {
+  border-color: #F5B400;
+  box-shadow: 0 4px 14px rgba(245, 180, 0, 0.28);
+}
+
+button.border:not(.bg-brand):not(.bg-accent):not(.bg-\[\#111111\]):focus-visible {
+  outline: none;
+  border-color: #F5B400;
+  box-shadow: 0 0 0 3px rgba(245, 180, 0, 0.35);
 }

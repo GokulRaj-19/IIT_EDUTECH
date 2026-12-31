@@ -145,7 +145,7 @@ export default function FAQSection() {
           <button
             type="button"
             onClick={toggleExpandAll}
-            className="self-start sm:self-auto px-4 py-2 border border-slate-300 bg-white hover:border-[#111111] text-xs font-semibold text-[#111111] transition-colors cursor-pointer"
+            className="self-start sm:self-auto px-4 py-2 rounded-lg border border-accent/60 bg-accent-soft hover:bg-accent text-xs font-bold text-[#111111] transition-colors cursor-pointer"
           >
             {allExpanded
               ? sectionMeta.faqCollapseLabel || 'Collapse all'

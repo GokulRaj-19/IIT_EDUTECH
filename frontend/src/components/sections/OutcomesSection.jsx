@@ -26,7 +26,7 @@ const OUTCOME_CARDS_META = [
   },
   {
     image: '/outcomes-launch.jpg', // 04 Launch
-    href: '#careers',
+    href: '#admissions',
     ctaLabel: 'Explore careers',
     overlayActive: 'linear-gradient(125deg, rgba(185, 28, 28, 0.86) 0%, rgba(15, 23, 42, 0.62) 60%, rgba(17, 17, 17, 0.75) 100%)',
     overlayIdle: 'linear-gradient(180deg, rgba(39, 39, 42, 0.68) 0%, rgba(185, 28, 28, 0.25) 52%, rgba(17, 17, 17, 0.78) 100%)',
@@ -109,7 +109,7 @@ export default function OutcomesSection() {
                     <span className="text-xl sm:text-2xl font-bold tracking-tight text-white drop-shadow-sm">
                       {item.label}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-white/80 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                    <span className="font-mono text-xs font-bold text-accent">
                       {item.num}
                     </span>
                   </div>

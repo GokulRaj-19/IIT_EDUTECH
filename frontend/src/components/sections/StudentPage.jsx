@@ -146,7 +146,7 @@ export default function StudentPage() {
                     <CheckCircle2 className="w-4 h-4 text-slate-300 shrink-0" aria-hidden="true" />
                     <span className="text-sm font-medium text-[#111111]">{task.title}</span>
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 border border-slate-200 bg-surface-tint text-slate-600">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
                     {task.status}
                   </span>
                 </div>

@@ -179,10 +179,10 @@ export default function AdmissionsSection() {
           >
             {/* Top Centered Eyebrow + Headline */}
             <div className="relative z-10 max-w-sm">
-              <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-widest text-white/85 border border-white/25 bg-white/10 backdrop-blur-sm rounded-full px-3 py-0.5">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-accent">
                 {sectionHeaders.admissions?.eyebrow || 'ADMISSIONS'}
-              </span>
-              <h2 className="mt-3 text-xl sm:text-2xl font-bold tracking-tight leading-snug text-white">
+              </p>
+              <h2 className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight leading-snug text-white">
                 {sectionHeaders.admissions?.title || 'Learn Software Where Real Systems Are Built.'}
               </h2>
               <p className="mt-2 text-xs text-white/80 leading-relaxed">
@@ -199,7 +199,7 @@ export default function AdmissionsSection() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-9 rounded-full border border-dashed border-white/20"
+                className="absolute inset-9 rounded-full border border-dashed border-accent/45"
               />
 
               {/* Central IIT Academy Hexagon Badge */}
@@ -255,7 +255,7 @@ export default function AdmissionsSection() {
             <div className="relative z-10 w-full pt-3.5 border-t border-white/20 grid grid-cols-3 gap-2 text-center">
               {admissionSteps.map((step) => (
                 <div key={step.num} className="px-1">
-                  <span className="block font-mono text-[10px] font-bold text-white/75">
+                  <span className="block font-mono text-[10px] font-bold text-accent">
                     {step.num}
                   </span>
                   <p className="mt-0.5 text-[11px] font-semibold text-white leading-tight">
@@ -304,7 +304,7 @@ export default function AdmissionsSection() {
                         setFullName(e.target.value);
                         clearError('fullName');
                       }}
-                      placeholder="Enter your name *"
+                      placeholder="Enter your name"
                       aria-label="Full name"
                       className={`w-full h-10 px-3.5 border text-sm text-[#111111] placeholder:text-slate-400 bg-white focus:outline-none transition-colors ${
                         fieldErrors.fullName
@@ -326,7 +326,7 @@ export default function AdmissionsSection() {
                         setEmail(e.target.value);
                         clearError('email');
                       }}
-                      placeholder="Enter your email *"
+                      placeholder="Enter your email"
                       aria-label="Email address"
                       className={`w-full h-10 px-3.5 border text-sm text-[#111111] placeholder:text-slate-400 bg-white focus:outline-none transition-colors ${
                         fieldErrors.email
@@ -358,7 +358,7 @@ export default function AdmissionsSection() {
                           setPhone(e.target.value);
                           clearError('phone');
                         }}
-                        placeholder="Enter your phone number *"
+                        placeholder="Enter your phone number"
                         aria-label="Phone number"
                         className="flex-1 px-4 text-sm text-[#111111] placeholder:text-slate-400 bg-transparent focus:outline-none"
                       />
@@ -385,7 +385,7 @@ export default function AdmissionsSection() {
                           : 'border-slate-300 focus:border-[#111111]'
                       }`}
                     >
-                      <option value="">Select course of interest *</option>
+                      <option value="">Select course of interest</option>
                       {courses.map((course) => (
                         <option key={course.id} value={course.title} className="text-[#111111]">
                           {course.title}
@@ -414,7 +414,7 @@ export default function AdmissionsSection() {
                           : 'border-slate-300 focus:border-[#111111]'
                       }`}
                     >
-                      <option value="">Current status *</option>
+                      <option value="">Current status</option>
                       {roleOptions.map((item) => (
                         <option key={item} value={item} className="text-[#111111]">
                           {item}

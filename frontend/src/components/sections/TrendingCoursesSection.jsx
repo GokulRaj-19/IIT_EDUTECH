@@ -423,6 +423,7 @@ function getShortLabel(title = '') {
 
 export default function TrendingCoursesSection() {
   const { courses } = useCurriculum();
+  const trendingCourses = courses.filter((course) => course.isTrending !== false);
 
   return (
     <section
@@ -435,17 +436,19 @@ export default function TrendingCoursesSection() {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">
             Top <span className="text-brand">Trending Courses</span> at IIT Academy
           </h2>
-          <span className="font-mono text-xs tracking-wider text-slate-400">
-            {String(courses.length).padStart(2, '0')} PROGRAMS
-          </span>
+          <p className="font-mono text-xs font-semibold tracking-wider text-accent-ink uppercase">
+            {String(trendingCourses.length).padStart(2, '0')} PROGRAMS
+          </p>
         </div>
 
         {/* Clean 7-Column Real Brand Logo Tile Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
-          {courses.map((course) => (
+          {trendingCourses.map((course) => (
             <a
               key={course.id}
-              href="#courses"
+              href={course.url || 'https://lms.inovatesolutiontechnology.in/courses'}
+              target="_blank"
+              rel="noopener noreferrer"
               title={course.title}
               className="group rounded-xl bg-white border border-slate-200/90 hover:border-brand hover:shadow-md hover:-translate-y-0.5 px-3 py-5 flex flex-col items-center justify-center text-center gap-3 transition-all duration-200"
             >

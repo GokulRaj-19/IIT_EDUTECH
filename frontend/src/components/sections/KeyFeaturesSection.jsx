@@ -47,7 +47,7 @@ export default function KeyFeaturesSection() {
             const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
             return (
               <div key={`${item.title}-${idx}`} className="group flex flex-col items-center text-center px-3">
-                <div className="w-15 h-15 rounded-2xl bg-white border border-slate-200 shadow-sm group-hover:border-brand group-hover:bg-brand group-hover:shadow-md flex items-center justify-center transition-all duration-300 mb-5">
+                <div className="w-15 h-15 rounded-2xl bg-accent-soft border border-accent/40 shadow-xs group-hover:border-brand group-hover:bg-brand group-hover:shadow-md flex items-center justify-center transition-all duration-300 mb-5">
                   <Icon
                     className="w-6 h-6 text-brand group-hover:text-white transition-colors duration-300"
                     strokeWidth={1.75}
@@ -80,7 +80,7 @@ export default function KeyFeaturesSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href={phoneHref}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-300 hover:border-brand hover:text-brand text-xs sm:text-sm font-semibold text-[#111111] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-soft border border-accent/50 hover:bg-accent text-xs sm:text-sm font-bold text-[#111111] transition-colors"
             >
               <Phone className="w-4 h-4 text-brand" aria-hidden="true" />
               <span>{phoneDisplay}</span>

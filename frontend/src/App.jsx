@@ -10,8 +10,7 @@ import ProjectsSection from './components/sections/ProjectsSection';
 import OutcomesSection from './components/sections/OutcomesSection';
 import WhyIITSection from './components/sections/WhyIITSection';
 import AIFluentSection from './components/sections/AIFluentSection';
-import CareersSection from './components/sections/CareersSection';
-import PartnersSection from './components/sections/PartnersSection';
+import TestimonialsSection from './components/sections/TestimonialsSection';
 import AdmissionsSection from './components/sections/AdmissionsSection';
 import FAQSection from './components/sections/FAQSection';
 import WorkshopsPage from './components/sections/WorkshopsPage';
@@ -23,6 +22,7 @@ import Footer from './components/layout/Footer';
 import SyllabusModal from './components/modals/SyllabusModal';
 import SearchModal from './components/modals/SearchModal';
 import EnquiryModal from './components/modals/EnquiryModal';
+import BookDemoModal from './components/modals/BookDemoModal';
 import AskIITWidget from './components/modals/AskIITWidget';
 
 function MainContent() {
@@ -79,8 +79,7 @@ function MainContent() {
       <OutcomesSection />
       <WhyIITSection />
       <AIFluentSection />
-      <CareersSection />
-      <PartnersSection />
+      <TestimonialsSection />
       <AdmissionsSection />
       <FAQSection />
     </main>
@@ -106,7 +105,7 @@ function StickyBottomCallBar() {
         <button
           type="button"
           onClick={() => openEnquiryModal('Advisor Callback', 'Madurai Campus')}
-          className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-red-300 cursor-pointer"
+          className="inline-flex items-center gap-1 font-bold text-accent underline underline-offset-4 hover:text-yellow-300 cursor-pointer transition-colors"
         >
           <span>Request a Call</span>
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -149,6 +148,7 @@ function AppShell() {
       <AskIITWidget />
       <SyllabusModal />
       <SearchModal />
+      <BookDemoModal />
       <EnquiryModal />
     </div>
   );

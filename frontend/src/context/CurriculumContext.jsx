@@ -24,7 +24,7 @@ const DEFAULT_HERO = {
 };
 
 const DEFAULT_SECTION_META = {
-  whyIitSubtitle: 'Four standards that guide every session at IIT Academy.',
+  whyIitSubtitle: 'Four simple steps to learn, build, and track progress on IST Learn.',
   careersNote: 'Includes portfolio reviews, resume guidance, and mock technical rounds.',
   careersCta: 'Talk to our team',
   admissionsSubtitle:
@@ -41,7 +41,7 @@ const DEFAULT_SECTION_META = {
 const DEFAULT_SECTION_HEADERS = {
   courses: { eyebrow: 'COURSE', title: 'Courses at IIT Academy' },
   outcomes: { eyebrow: 'OUTCOMES', title: 'What you actually walk away with' },
-  whyIit: { eyebrow: 'WHY IIT', title: 'Built for real engineering' },
+  whyIit: { eyebrow: 'HOW IT WORKS', title: 'How IST Learn works for you' },
   careers: { eyebrow: 'CAREERS', title: 'Roles you build toward' },
   admissions: { eyebrow: 'ADMISSIONS', title: 'Learn Software Where Real Systems Are Built.' },
   faq: { eyebrow: 'FREQUENTLY ASKED QUESTIONS', title: 'Got Questions? We’ve Got Answers' },
@@ -151,34 +151,34 @@ export const DEFAULT_OUTCOMES = [
 export const DEFAULT_PILLARS = [
   {
     num: '01',
-    title: 'Real Industry Environment',
+    title: 'Open the Workspace',
     description:
-      'Train inside Inovate Solution Technology’s active engineering culture.',
-    stages: 'Spec, Build, Review, Ship',
+      'Access the IST Learn LMS platform directly through your web browser with secure role-based access.',
+    stages: 'Browser, Sign in, Workspace, Ready',
   },
   {
     num: '02',
-    title: 'Build-First Learning',
+    title: 'Setup Courses and Learners',
     description:
-      'Spend most of your time writing, testing, and fixing real application features.',
-    terminalLine1: '$ npm run build',
-    terminalStatus1: '✓ passed',
-    terminalLine2: '$ git push origin main',
-    terminalStatus2: 'live',
+      'Configure structured paths across Full Stack, Cloud, AI, and Data tracks and enroll learners cleanly.',
+    terminalLine1: 'tracks: full-stack, cloud, ai',
+    terminalStatus1: '✓ ready',
+    terminalLine2: 'roles: admin · mentor · student',
+    terminalStatus2: 'active',
   },
   {
     num: '03',
-    title: 'Honest, Project-Verified Standards',
+    title: 'Teach and Learn',
     description:
-      'Progress is measured by working software, not attendance sheets.',
-    checklist: 'Working application code, Architecture & code review, Live demo verification',
+      'Deliver structured lessons, digital materials, and practical assignments built around real-world skills.',
+    checklist: 'Structured lessons & modules, Practical exercises & labs, Assignment submissions',
   },
   {
     num: '04',
-    title: 'Direct Mentor Access',
+    title: 'Track Progress',
     description:
-      'Ask architecture questions and get practical guidance when you get stuck.',
-    chips: 'Design: Architecture walkthroughs, Debug: Live problem solving, Review: Practical code feedback',
+      'Monitor learner activities, submissions, and course milestones so mentors and students stay aligned.',
+    chips: 'Activity: Live learner status, Review: Submission checks, Next: Milestone planning',
   },
 ];
 
@@ -248,16 +248,16 @@ export const DEFAULT_KEY_FEATURES_HEADER = {
 };
 
 export const DEFAULT_AI_EDGE = [
-  { icon: 'sparkles', title: 'AI-Assisted Workflows', description: 'Use modern AI tools to prototype faster — then review, debug, and own every line of code you ship.' },
-  { icon: 'review', title: 'Structured Code Reviews', description: 'Get direct mentor feedback on architecture, readability, and real-world engineering trade-offs.' },
-  { icon: 'rocket', title: 'Production-Ready Builds', description: 'Take every project from problem statement to a working, deployed application across frontend and backend.' },
-  { icon: 'git', title: 'Mock Technical Rounds', description: 'Practice explaining system decisions, debugging live, and defending your projects for real interviews.' },
+  { icon: 'code', title: '01 · Open the Workspace', description: 'Access the IST Learn LMS platform directly through your web browser with secure role-based login.' },
+  { icon: 'cpu', title: '02 · Setup Courses & Learners', description: 'Configure structured paths across Full Stack, Cloud, AI, and Data tracks and enroll learners cleanly.' },
+  { icon: 'sparkles', title: '03 · Teach and Learn', description: 'Deliver structured lessons, digital materials, and practical assignments built around real-world skills.' },
+  { icon: 'rocket', title: '04 · Track Progress', description: 'Monitor learner activities, assignment submissions, and course milestones to plan what comes next.' },
 ];
 
 export const DEFAULT_AI_EDGE_HEADER = {
-  eyebrow: 'MODERN ENGINEERING EDGE',
-  title: 'Built for how software is actually shipped today.',
-  subtitle: 'Other courses stop at syntax slides. At IIT Academy, you learn to build, validate, and deploy real systems end to end.',
+  eyebrow: 'HOW IT WORKS',
+  title: 'How IST Learn works for you.',
+  subtitle: 'A simple four-step workflow — open your browser workspace, set up courses and learners, teach and learn through hands-on lessons, and track progress.',
   toolsLabel: 'Tools you’ll learn with us:',
   tools: 'Python, Java, React, PostgreSQL, AWS, Azure, Docker, Linux, Flutter, Power BI, Git & GitHub, AI Copilots',
 };
@@ -379,11 +379,10 @@ const DEFAULT_CONTACT = {
   addressLine2: 'Tamil Nadu 625007',
   phone: '+91 77086 97677',
   email: 'ist@inovatesolutiontechnology.in',
-  linkedin: 'https://www.linkedin.com',
-  youtube: 'https://www.youtube.com',
-  instagram: 'https://www.instagram.com',
+  linkedin: 'https://www.linkedin.com/in/inovate-solution-technology/',
+  instagram: 'https://www.instagram.com/inovatesolutiontechnology/',
   whatsapp: 'https://wa.me/917708697677',
-  website: '#home',
+  website: 'https://www.inovatesolutiontechnology.in/',
   copyright: 'IIT Academy · Inovate Solution Technology',
 };
 
@@ -418,7 +417,7 @@ export function CurriculumProvider({ children }) {
     return saved.slice(0, 5);
   });
   const [outcomes, setOutcomes] = useState(() => readStorage('iit_outcomes', DEFAULT_OUTCOMES));
-  const [pillars, setPillars] = useState(() => readStorage('iit_pillars', DEFAULT_PILLARS));
+  const [pillars, setPillars] = useState(() => readStorage('iit_how_it_works', DEFAULT_PILLARS));
   const [careers, setCareers] = useState(() => {
     const saved = readStorage('iit_careers', null);
     if (!Array.isArray(saved) || saved.length === 0) return DEFAULT_CAREERS;
@@ -432,10 +431,10 @@ export function CurriculumProvider({ children }) {
     ...DEFAULT_KEY_FEATURES_HEADER,
     ...readStorage('iit_key_features_header', {}),
   }));
-  const [aiEdge, setAiEdge] = useState(() => readStorage('iit_ai_edge', DEFAULT_AI_EDGE));
+  const [aiEdge, setAiEdge] = useState(() => readStorage('iit_how_it_works_edge', DEFAULT_AI_EDGE));
   const [aiEdgeHeader, setAiEdgeHeader] = useState(() => ({
     ...DEFAULT_AI_EDGE_HEADER,
-    ...readStorage('iit_ai_edge_header', {}),
+    ...readStorage('iit_how_it_works_edge_header', {}),
   }));
   const [partners, setPartners] = useState(() => readStorage('iit_partners', DEFAULT_PARTNERS));
   const [partnersHeader, setPartnersHeader] = useState(() => ({
@@ -444,10 +443,26 @@ export function CurriculumProvider({ children }) {
   }));
   const [admissionSteps, setAdmissionSteps] = useState(() => readStorage('iit_admissions', DEFAULT_ADMISSIONS));
   const [faqs, setFaqs] = useState(() => readStorage('iit_faqs', DEFAULT_FAQS));
-  const [contactInfo, setContactInfo] = useState(() => ({
-    ...DEFAULT_CONTACT,
-    ...readStorage('iit_contact', {}),
-  }));
+  const [contactInfo, setContactInfo] = useState(() => {
+    const saved = readStorage('iit_contact', {});
+    return {
+      ...DEFAULT_CONTACT,
+      ...saved,
+      linkedin:
+        !saved.linkedin || saved.linkedin === 'https://www.linkedin.com'
+          ? DEFAULT_CONTACT.linkedin
+          : saved.linkedin,
+      website:
+        !saved.website || saved.website === '#home'
+          ? DEFAULT_CONTACT.website
+          : saved.website,
+      instagram:
+        !saved.instagram || saved.instagram === 'https://www.instagram.com'
+          ? DEFAULT_CONTACT.instagram
+          : saved.instagram,
+      whatsapp: DEFAULT_CONTACT.whatsapp,
+    };
+  });
   const [heroContent, setHeroContent] = useState(() => ({
     ...DEFAULT_HERO,
     ...readStorage('iit_hero', {}),
@@ -470,7 +485,7 @@ export function CurriculumProvider({ children }) {
     try { window.localStorage.setItem('iit_outcomes', JSON.stringify(outcomes)); } catch {}
   }, [outcomes]);
   useEffect(() => {
-    try { window.localStorage.setItem('iit_pillars', JSON.stringify(pillars)); } catch {}
+    try { window.localStorage.setItem('iit_how_it_works', JSON.stringify(pillars)); } catch {}
   }, [pillars]);
   useEffect(() => {
     try { window.localStorage.setItem('iit_careers', JSON.stringify(careers)); } catch {}
@@ -482,10 +497,10 @@ export function CurriculumProvider({ children }) {
     try { window.localStorage.setItem('iit_key_features_header', JSON.stringify(keyFeaturesHeader)); } catch {}
   }, [keyFeaturesHeader]);
   useEffect(() => {
-    try { window.localStorage.setItem('iit_ai_edge', JSON.stringify(aiEdge)); } catch {}
+    try { window.localStorage.setItem('iit_how_it_works_edge', JSON.stringify(aiEdge)); } catch {}
   }, [aiEdge]);
   useEffect(() => {
-    try { window.localStorage.setItem('iit_ai_edge_header', JSON.stringify(aiEdgeHeader)); } catch {}
+    try { window.localStorage.setItem('iit_how_it_works_edge_header', JSON.stringify(aiEdgeHeader)); } catch {}
   }, [aiEdgeHeader]);
   useEffect(() => {
     try { window.localStorage.setItem('iit_partners', JSON.stringify(partners)); } catch {}
@@ -556,6 +571,7 @@ export function CurriculumProvider({ children }) {
   );
   const [isSyllabusOpen, setIsSyllabusOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [enquiryModal, setEnquiryModal] = useState({
     open: false,
     sourceCta: 'Enquire Now',
@@ -660,6 +676,9 @@ export function CurriculumProvider({ children }) {
     navigateTo('course', '', slug);
   };
 
+  const openDemoModal = () => setIsDemoModalOpen(true);
+  const closeDemoModal = () => setIsDemoModalOpen(false);
+
   const openEnquiryModal = (sourceCta = 'Enquire Now', defaultMode = 'Madurai Campus') => {
     setEnquiryModal({ open: true, sourceCta, defaultMode });
   };
@@ -723,6 +742,9 @@ export function CurriculumProvider({ children }) {
     setIsSyllabusOpen,
     isSearchOpen,
     setIsSearchOpen,
+    isDemoModalOpen,
+    openDemoModal,
+    closeDemoModal,
     enquiryModal,
     openEnquiryModal,
     closeEnquiryModal,

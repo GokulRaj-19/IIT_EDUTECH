@@ -1,75 +1,103 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Phone, X } from 'lucide-react';
 import { submitInquiry } from '../../api/client';
 import { useCurriculum } from '../../context/CurriculumContext';
 import { useModalFocus } from '../../hooks/useModalFocus';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_CHARS_REGEX = /^[+\d\s()-]{7,20}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_REGEX = /^[A-Za-z\s.'-]+$/;
+const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
-function validateForm({ fullName, phoneWhatsapp, email, trackSlug, mode }) {
+function validateForm({ fullName, phoneDigits, email, trackSlug }) {
   const errors = {};
   const trimmedName = fullName.trim();
-  const trimmedPhone = phoneWhatsapp.trim();
   const trimmedEmail = email.trim();
-  const digitsOnly = trimmedPhone.replace(/\D/g, '');
+  const digits = phoneDigits.replace(/\D/g, '');
 
-  if (trimmedName.length < 2) {
-    errors.full_name = 'Enter your full name (at least 2 characters).';
-  } else if (!/^[A-Za-z\s.'-]+$/.test(trimmedName)) {
-    errors.full_name = 'Name should contain letters only.';
+  if (!trimmedName) {
+    errors.full_name = 'Full name is required.';
+  } else if (trimmedName.length < 2) {
+    errors.full_name = 'Enter at least 2 characters.';
+  } else if (!NAME_REGEX.test(trimmedName)) {
+    errors.full_name = 'Use letters and spaces only.';
   }
 
-  if (!PHONE_CHARS_REGEX.test(trimmedPhone) || digitsOnly.length < 10 || digitsOnly.length > 15) {
-    errors.phone_whatsapp = 'Enter a valid 10-digit phone or WhatsApp number.';
+  if (!digits) {
+    errors.phone_whatsapp = 'Mobile number is required.';
+  } else if (!INDIAN_MOBILE_REGEX.test(digits)) {
+    errors.phone_whatsapp = 'Enter a valid 10-digit mobile number.';
   }
 
-  if (trimmedEmail && !EMAIL_REGEX.test(trimmedEmail)) {
+  if (!trimmedEmail) {
+    errors.email = 'Email address is required.';
+  } else if (!EMAIL_REGEX.test(trimmedEmail)) {
     errors.email = 'Enter a valid email address.';
   }
 
   if (!trackSlug) {
-    errors.track_slug = 'Select a track of interest.';
-  }
-
-  if (!mode) {
-    errors.mode = 'Select a preferred mode.';
-  } else if (mode !== 'Madurai Campus' && mode !== 'Online') {
-    errors.mode = 'Select Madurai Campus or Online.';
+    errors.track_slug = 'Please select a program of interest.';
   }
 
   return errors;
 }
 
+const HIGHLIGHTS = [
+  'Free career counselling',
+  'Course fees & batch details',
+  'Free demo session',
+];
+
 export default function EnquiryModal() {
   const {
     courses,
+    contactInfo,
+    activePage,
     activeLevel,
     enquiryModal,
+    openEnquiryModal,
     closeEnquiryModal,
   } = useCurriculum();
 
   const [fullName, setFullName] = useState('');
-  const [phoneWhatsapp, setPhoneWhatsapp] = useState('');
+  const [phoneDigits, setPhoneDigits] = useState('');
   const [email, setEmail] = useState('');
   const [trackSlug, setTrackSlug] = useState('');
-  const [mode, setMode] = useState('');
-  const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
   const modalRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const hasAutoOpenedRef = useRef(false);
   useModalFocus(enquiryModal.open, closeEnquiryModal, modalRef);
+
+  const phoneDisplay = contactInfo?.phone || '+91 77086 97677';
+  const phoneHref = `tel:${phoneDisplay.replace(/\s+/g, '')}`;
+
+  // Auto-open Admissions & Enquiry popup 3 seconds after opening the homepage
+  useEffect(() => {
+    if (activePage !== 'home' || hasAutoOpenedRef.current) return;
+    const timer = window.setTimeout(() => {
+      if (!hasAutoOpenedRef.current) {
+        hasAutoOpenedRef.current = true;
+        openEnquiryModal('Admissions Open', 'Madurai Campus');
+      }
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [activePage, openEnquiryModal]);
 
   useEffect(() => {
     if (enquiryModal.open) {
-      setTrackSlug('');
-      setMode('');
+      hasAutoOpenedRef.current = true;
       setFieldErrors({});
       setErrorMsg('');
       setSuccessMsg('');
+      // Focus the Name input instead of the left-panel phone link
+      const focusTimer = window.setTimeout(() => {
+        nameInputRef.current?.focus();
+      }, 40);
+      return () => window.clearTimeout(focusTimer);
     }
   }, [enquiryModal.open]);
 
@@ -88,10 +116,9 @@ export default function EnquiryModal() {
   const validateSingleField = (field, overrides = {}) => {
     const errors = validateForm({
       fullName,
-      phoneWhatsapp,
+      phoneDigits,
       email,
       trackSlug,
-      mode,
       ...overrides,
     });
     setFieldErrors((prev) => {
@@ -111,10 +138,9 @@ export default function EnquiryModal() {
 
     const validationErrors = validateForm({
       fullName,
-      phoneWhatsapp,
+      phoneDigits,
       email,
       trackSlug,
-      mode,
     });
 
     if (Object.keys(validationErrors).length > 0) {
@@ -126,26 +152,27 @@ export default function EnquiryModal() {
     setSubmitting(true);
 
     try {
+      const cleanDigits = phoneDigits.replace(/\D/g, '');
       const res = await submitInquiry({
         full_name: fullName.trim(),
-        phone_whatsapp: phoneWhatsapp.trim(),
+        phone_whatsapp: `+91 ${cleanDigits}`,
         email: email.trim(),
         track_slug: trackSlug,
-        level: activeLevel,
-        mode,
-        source_cta: enquiryModal.sourceCta,
-        notes: notes.trim(),
+        level: activeLevel || 'Beginner',
+        mode: enquiryModal.defaultMode || 'Madurai Campus',
+        source_cta: enquiryModal.sourceCta || 'Request a Call Back',
+        notes: '',
       });
-      setSuccessMsg(res.message);
+      setSuccessMsg(res.message || 'Thank you! Our admissions team will reach out shortly.');
       setFullName('');
-      setPhoneWhatsapp('');
+      setPhoneDigits('');
       setEmail('');
-      setNotes('');
+      setTrackSlug('');
     } catch (err) {
-      if (err.fields && Object.keys(err.fields).length > 0) {
+      if (err?.fields && Object.keys(err.fields).length > 0) {
         setFieldErrors(err.fields);
       } else {
-        setErrorMsg(err.message || 'Unable to submit request.');
+        setErrorMsg(err?.message || 'Unable to submit request. Please try again.');
       }
     } finally {
       setSubmitting(false);
@@ -154,7 +181,7 @@ export default function EnquiryModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-title"
@@ -162,243 +189,230 @@ export default function EnquiryModal() {
     >
       <div
         ref={modalRef}
-        className="bg-white border border-slate-200 rounded-xl max-w-lg w-full overflow-hidden"
+        className="relative bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-          <div>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-brand font-semibold">
-              {enquiryModal.sourceCta}
-            </span>
-            <h2 id="enquiry-modal-title" className="text-base font-bold text-slate-900">
-              Connect with IIT Academy Advisors
+        {/* Left Deep Crimson & Warm Golden Bokeh Panel */}
+        <div
+          className="relative md:col-span-5 text-white p-7 sm:p-8 flex flex-col justify-between overflow-hidden"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(60, 8, 8, 0.25) 0%, rgba(45, 6, 6, 0.15) 55%, rgba(45, 6, 6, 0.35) 100%), url('/enquiry-modal-bg.jpg')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          <div className="relative z-10">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-accent">
+              {enquiryModal.sourceCta || 'ADMISSIONS OPEN'}
+            </p>
+
+            <h2 className="mt-4 text-2xl sm:text-[28px] font-bold tracking-tight leading-[1.18] text-white">
+              Get free career counselling
             </h2>
+
+            <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed">
+              Tell us what you want to learn. Our team will reach out and guide you to the right program.
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {HIGHLIGHTS.map((item) => (
+                <li key={item} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-white/95">
+                  <span className="w-5 h-5 rounded-full bg-accent text-[#111111] flex items-center justify-center shrink-0">
+                    <Check className="w-3 h-3" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <a
+            href={phoneHref}
+            className="relative z-10 mt-7 flex items-center gap-3 p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+          >
+            <span className="w-9 h-9 rounded-lg bg-white/15 text-accent flex items-center justify-center shrink-0">
+              <Phone className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <div className="leading-tight">
+              <span className="block text-[10px] uppercase tracking-wider text-white/70">
+                Prefer to talk?
+              </span>
+              <span className="block mt-0.5 font-mono text-sm font-bold text-white">
+                {phoneDisplay}
+              </span>
+            </div>
+          </a>
+        </div>
+
+        {/* Right Clean White Form Panel */}
+        <div className="relative md:col-span-7 p-7 sm:p-8 flex flex-col justify-center bg-white">
           <button
             type="button"
             onClick={closeEnquiryModal}
             aria-label="Close enquiry modal"
-            className="w-8 h-8 inline-flex items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:text-slate-900 cursor-pointer"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-brand hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
 
-        <div className="p-6">
           {successMsg ? (
-            <div className="p-4 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Request Saved</p>
-                <p className="mt-1 text-xs text-emerald-800">{successMsg}</p>
-                <button
-                  type="button"
-                  onClick={closeEnquiryModal}
-                  className="mt-3 px-3 py-1.5 rounded bg-emerald-700 text-white text-xs font-medium cursor-pointer"
-                >
-                  Done
-                </button>
+            <div className="py-8 text-center">
+              <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-7 h-7" />
               </div>
+              <h3 className="mt-4 text-xl font-bold text-[#111111]">Request received</h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
+                {successMsg}
+              </p>
+              <button
+                type="button"
+                onClick={closeEnquiryModal}
+                className="mt-6 px-6 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Done
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <div className="pr-8">
+                <h3 id="enquiry-modal-title" className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+                  Request a call back
+                </h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  Takes 30 seconds. We never share your details.
+                </p>
+              </div>
+
               {errorMsg && (
-                <div role="alert" className="p-3 rounded bg-red-50 border border-red-200 text-xs text-red-700">
+                <div role="alert" className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-brand font-medium">
                   {errorMsg}
                 </div>
               )}
 
               <div>
-                <label htmlFor="modal-name" className="block text-xs font-medium text-slate-700 mb-1">
-                  Full Name *
+                <label htmlFor="modal-name" className="block text-xs font-semibold text-[#111111] mb-1.5">
+                  Full name
                 </label>
                 <input
+                  ref={nameInputRef}
                   id="modal-name"
                   type="text"
                   maxLength={80}
                   autoComplete="name"
+                  placeholder="Enter your full name"
                   value={fullName}
                   onChange={(e) => {
                     setFullName(e.target.value);
                     clearFieldError('full_name');
                   }}
-                  onBlur={() => validateSingleField('full_name')}
-                  placeholder="Enter your name"
                   aria-invalid={Boolean(fieldErrors.full_name)}
-                  aria-describedby={fieldErrors.full_name ? 'modal-name-error' : undefined}
-                  className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none ${
+                  className={`w-full h-11 px-3.5 rounded-xl bg-slate-50 border text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-colors ${
                     fieldErrors.full_name
-                      ? 'border-red-500 focus:border-red-600'
-                      : 'border-slate-300 focus:border-brand'
+                      ? 'border-brand ring-1 ring-brand/20'
+                      : 'border-slate-200 focus:border-brand'
                   }`}
                 />
-                {fieldErrors.full_name && (
-                  <p id="modal-name-error" role="alert" className="mt-1 text-[11px] text-red-600">
-                    {fieldErrors.full_name}
-                  </p>
-                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label htmlFor="modal-phone" className="block text-xs font-medium text-slate-700 mb-1">
-                    Phone / WhatsApp *
+                  <label htmlFor="modal-phone" className="block text-xs font-semibold text-[#111111] mb-1.5">
+                    Phone / WhatsApp
                   </label>
-                  <input
-                    id="modal-phone"
-                    type="tel"
-                    inputMode="tel"
-                    maxLength={15}
-                    autoComplete="tel"
-                    value={phoneWhatsapp}
-                    onChange={(e) => {
-                      const sanitized = e.target.value.replace(/[^+\d\s()-]/g, '');
-                      setPhoneWhatsapp(sanitized);
-                      clearFieldError('phone_whatsapp');
-                    }}
-                    onBlur={() => validateSingleField('phone_whatsapp')}
-                    placeholder="Enter phone number"
-                    aria-invalid={Boolean(fieldErrors.phone_whatsapp)}
-                    aria-describedby={fieldErrors.phone_whatsapp ? 'modal-phone-error' : undefined}
-                    className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none ${
+                  <div
+                    className={`flex items-stretch h-11 rounded-xl bg-slate-50 border overflow-hidden focus-within:bg-white transition-colors ${
                       fieldErrors.phone_whatsapp
-                        ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-brand'
+                        ? 'border-brand ring-1 ring-brand/20'
+                        : 'border-slate-200 focus-within:border-brand'
                     }`}
-                  />
-                  {fieldErrors.phone_whatsapp && (
-                    <p id="modal-phone-error" role="alert" className="mt-1 text-[11px] text-red-600">
-                      {fieldErrors.phone_whatsapp}
-                    </p>
-                  )}
+                  >
+                    <span className="px-2.5 flex items-center text-xs font-semibold text-slate-600 border-r border-slate-200 bg-slate-100/80 shrink-0">
+                      +91
+                    </span>
+                    <input
+                      id="modal-phone"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      autoComplete="tel-national"
+                      placeholder="10-digit mobile number"
+                      value={phoneDigits}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                        setPhoneDigits(digitsOnly);
+                        clearFieldError('phone_whatsapp');
+                      }}
+                      aria-invalid={Boolean(fieldErrors.phone_whatsapp)}
+                      className="flex-1 min-w-0 px-3 bg-transparent text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none"
+                    />
+                  </div>
                 </div>
+
                 <div>
-                  <label htmlFor="modal-email" className="block text-xs font-medium text-slate-700 mb-1">
-                    Email (Optional)
+                  <label htmlFor="modal-email" className="block text-xs font-semibold text-[#111111] mb-1.5">
+                    Email
                   </label>
                   <input
                     id="modal-email"
                     type="email"
                     maxLength={120}
                     autoComplete="email"
+                    placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       clearFieldError('email');
                     }}
-                    onBlur={() => validateSingleField('email')}
-                    placeholder="name@example.com"
                     aria-invalid={Boolean(fieldErrors.email)}
-                    aria-describedby={fieldErrors.email ? 'modal-email-error' : undefined}
-                    className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none ${
+                    className={`w-full h-11 px-3.5 rounded-xl bg-slate-50 border text-sm text-[#111111] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-colors ${
                       fieldErrors.email
-                        ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-brand'
+                        ? 'border-brand ring-1 ring-brand/20'
+                        : 'border-slate-200 focus:border-brand'
                     }`}
                   />
-                  {fieldErrors.email && (
-                    <p id="modal-email-error" role="alert" className="mt-1 text-[11px] text-red-600">
-                      {fieldErrors.email}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="modal-track" className="block text-xs font-medium text-slate-700 mb-1">
-                    Track of Interest *
-                  </label>
-                  <select
-                    id="modal-track"
-                    value={trackSlug}
-                    onChange={(e) => {
-                      setTrackSlug(e.target.value);
-                      clearFieldError('track_slug');
-                    }}
-                    onBlur={() => validateSingleField('track_slug')}
-                    aria-invalid={Boolean(fieldErrors.track_slug)}
-                    className={`w-full px-3 py-2 rounded-lg border text-sm bg-white focus:outline-none ${
-                      trackSlug ? 'text-slate-900' : 'text-slate-400'
-                    } ${
-                      fieldErrors.track_slug
-                        ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-brand'
-                    }`}
-                  >
-                    <option value="">Select track of interest</option>
-                    {courses.map((course) => (
-                      <option key={course.id} value={course.title} className="text-slate-900">
-                        {course.title}
-                      </option>
-                    ))}
-                  </select>
-                  {fieldErrors.track_slug && (
-                    <p role="alert" className="mt-1 text-[11px] text-red-600">
-                      {fieldErrors.track_slug}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="modal-mode" className="block text-xs font-medium text-slate-700 mb-1">
-                    Preferred Mode *
-                  </label>
-                  <select
-                    id="modal-mode"
-                    value={mode}
-                    onChange={(e) => {
-                      setMode(e.target.value);
-                      clearFieldError('mode');
-                    }}
-                    onBlur={() => validateSingleField('mode')}
-                    aria-invalid={Boolean(fieldErrors.mode)}
-                    className={`w-full px-3 py-2 rounded-lg border text-sm bg-white focus:outline-none ${
-                      mode ? 'text-slate-900' : 'text-slate-400'
-                    } ${
-                      fieldErrors.mode
-                        ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-brand'
-                    }`}
-                  >
-                    <option value="">Select preferred mode</option>
-                    <option value="Madurai Campus" className="text-slate-900">Madurai Campus</option>
-                    <option value="Online" className="text-slate-900">Online</option>
-                  </select>
-                  {fieldErrors.mode && (
-                    <p role="alert" className="mt-1 text-[11px] text-red-600">
-                      {fieldErrors.mode}
-                    </p>
-                  )}
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label htmlFor="modal-notes" className="block text-xs font-medium text-slate-700">
-                    Questions / Preferred Visit Time (Optional)
-                  </label>
-                  <span className="text-[11px] text-slate-400">
-                    {notes.length}/500
-                  </span>
-                </div>
-                <textarea
-                  id="modal-notes"
-                  rows={2}
-                  maxLength={500}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Any questions or preferred time"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand"
-                />
+                <label htmlFor="modal-course" className="block text-xs font-semibold text-[#111111] mb-1.5">
+                  Interested in
+                </label>
+                <select
+                  id="modal-course"
+                  value={trackSlug}
+                  onChange={(e) => {
+                    setTrackSlug(e.target.value);
+                    clearFieldError('track_slug');
+                  }}
+                  aria-invalid={Boolean(fieldErrors.track_slug)}
+                  className={`w-full h-11 px-3.5 rounded-xl bg-slate-50 border text-sm focus:outline-none focus:bg-white transition-colors ${
+                    trackSlug ? 'text-[#111111]' : 'text-slate-400'
+                  } ${
+                    fieldErrors.track_slug
+                      ? 'border-brand ring-1 ring-brand/20'
+                      : 'border-slate-200 focus:border-brand'
+                  }`}
+                >
+                  <option value="">Choose a program</option>
+                  <option value="General Career Counselling" className="text-[#111111]">
+                    Not sure yet — help me choose
+                  </option>
+                  {courses.map((course) => (
+                    <option key={course.id} value={course.title} className="text-[#111111]">
+                      {course.title}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 px-4 rounded-lg bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full h-12 mt-1 rounded-full bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
               >
-                {submitting ? 'Submitting...' : 'Send Enquiry'}
+                <span>{submitting ? 'Submitting...' : 'Request a call back'}</span>
+                {!submitting && <ArrowRight className="w-4 h-4" aria-hidden="true" />}
               </button>
             </form>
           )}

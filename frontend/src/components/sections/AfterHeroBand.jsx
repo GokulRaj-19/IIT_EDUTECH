@@ -20,7 +20,7 @@ const ADVANTAGES = [
 ];
 
 export default function AfterHeroBand() {
-  const { openEnquiryModal } = useCurriculum();
+  const { openDemoModal } = useCurriculum();
 
   return (
     <section className="bg-white border-b border-slate-200">
@@ -67,8 +67,8 @@ export default function AfterHeroBand() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => openEnquiryModal('Book Campus Visit', 'Madurai Campus')}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-dark text-white text-sm font-semibold transition-colors cursor-pointer"
+              onClick={openDemoModal}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand hover:bg-brand-dark text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <span>Book Free Demo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

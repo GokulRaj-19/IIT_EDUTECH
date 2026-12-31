@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  ArrowDown,
   ArrowLeft,
+  ArrowUp,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -8,6 +10,7 @@ import {
   FolderGit2,
   Globe,
   GraduationCap,
+  GripVertical,
   Building2,
   HelpCircle,
   LayoutDashboard,
@@ -15,8 +18,11 @@ import {
   MapPin,
   Plus,
   RotateCcw,
+  Save,
   Sparkles,
+  Star,
   Trash2,
+  TrendingUp,
   Target,
   Award,
   Upload,
@@ -48,6 +54,7 @@ const NAV_ITEMS = [
   { id: 'corporate', label: 'Corporate', icon: Building2 },
   { id: 'resources', label: 'Resources', icon: Globe },
   { id: 'hero', label: 'Hero', icon: Sparkles },
+  { id: 'trending-courses', label: 'Trending Courses', icon: TrendingUp },
   { id: 'courses', label: 'Courses', icon: BookOpen },
   { id: 'key-features', label: 'Key Features', icon: Layers },
   { id: 'projects', label: 'Projects', icon: FolderGit2 },
@@ -155,8 +162,49 @@ export default function AdminDashboard({ admin, onLogout, onBackHome }) {
   const [newCourse, setNewCourse] = useState({ title: '', category: '', description: '' });
   const [newPartner, setNewPartner] = useState({ name: '', image: '' });
   const [editingCourseId, setEditingCourseId] = useState(null);
+  const [courseDraft, setCourseDraft] = useState(courses);
+  const [isOrderDirty, setIsOrderDirty] = useState(false);
+  const [draggedCourseIdx, setDraggedCourseIdx] = useState(null);
+  const [dragOverCourseIdx, setDragOverCourseIdx] = useState(null);
   const [clearedProjects, setClearedProjects] = useState({});
   const [clearedItems, setClearedItems] = useState({});
+
+  useEffect(() => {
+    setCourseDraft(courses);
+    setIsOrderDirty(false);
+  }, [courses]);
+
+  const moveCourse = (fromIdx, toIdx) => {
+    if (toIdx < 0 || toIdx >= courseDraft.length || fromIdx === toIdx) return;
+    setCourseDraft((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      return next;
+    });
+    setIsOrderDirty(true);
+  };
+
+  const toggleCourseTrending = (courseId) => {
+    setCourseDraft((prev) =>
+      prev.map((c) =>
+        c.id === courseId ? { ...c, isTrending: c.isTrending === false ? true : false } : c
+      )
+    );
+    setIsOrderDirty(true);
+  };
+
+  const saveCourseOrder = () => {
+    setCourses(courseDraft);
+    setIsOrderDirty(false);
+    flashSaved('Course order & visibility saved');
+  };
+
+  const resetCourseOrder = () => {
+    setCourseDraft(courses);
+    setIsOrderDirty(false);
+    flashSaved('Unsaved order changes discarded');
+  };
 
   const readPartnerWebp = (file, onLoaded) => {
     if (!file) return;
@@ -317,6 +365,7 @@ export default function AdminDashboard({ admin, onLogout, onBackHome }) {
         title: newCourse.title.trim(),
         category: newCourse.category.trim(),
         description: newCourse.description.trim() || 'Practical hands-on course at IIT Academy.',
+        isTrending: true,
       },
     ]);
     setNewCourse({ title: '', category: '', description: '' });
@@ -935,6 +984,148 @@ export default function AdminDashboard({ admin, onLogout, onBackHome }) {
                 >
                   Save Hero
                 </button>
+              </div>
+            )}
+
+            {activeTab === 'trending-courses' && (
+              <div>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-lg font-bold text-[#111111]">
+                      Top Trending Courses ({courseDraft.filter((c) => c.isTrending !== false).length} visible)
+                    </h2>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Drag rows or use Up/Down arrows to set the exact display order, and toggle Trending visibility for the homepage logo grid. Click <span className="font-semibold text-[#111111]">Save Order</span> to publish.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={resetCourseOrder}
+                      disabled={!isOrderDirty}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 bg-white hover:border-[#111111] disabled:opacity-40 text-[11px] font-semibold text-slate-700 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Reset</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={saveCourseOrder}
+                      disabled={!isOrderDirty}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-brand hover:bg-brand-dark disabled:opacity-40 text-[11px] font-bold text-white cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <Save className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Save Order</span>
+                    </button>
+                  </div>
+                </div>
+
+                {isOrderDirty && (
+                  <p className="mt-3 text-xs font-semibold text-brand">
+                    You have unsaved ordering or visibility changes. Click Save Order to update the homepage.
+                  </p>
+                )}
+
+                <div className="mt-4 divide-y divide-slate-200 border border-slate-200">
+                  {courseDraft.map((course, idx) => {
+                    const isTrending = course.isTrending !== false;
+                    const isDragTarget = dragOverCourseIdx === idx && draggedCourseIdx !== idx;
+                    return (
+                      <div
+                        key={course.id}
+                        draggable
+                        onDragStart={(e) => {
+                          setDraggedCourseIdx(idx);
+                          e.dataTransfer.effectAllowed = 'move';
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          if (dragOverCourseIdx !== idx) setDragOverCourseIdx(idx);
+                        }}
+                        onDragLeave={() => {
+                          if (dragOverCourseIdx === idx) setDragOverCourseIdx(null);
+                        }}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          if (draggedCourseIdx !== null && draggedCourseIdx !== idx) {
+                            moveCourse(draggedCourseIdx, idx);
+                          }
+                          setDraggedCourseIdx(null);
+                          setDragOverCourseIdx(null);
+                        }}
+                        onDragEnd={() => {
+                          setDraggedCourseIdx(null);
+                          setDragOverCourseIdx(null);
+                        }}
+                        className={`p-3.5 flex items-center justify-between gap-3 text-sm transition-colors ${
+                          isDragTarget
+                            ? 'bg-accent-soft border-t-2 border-t-accent'
+                            : draggedCourseIdx === idx
+                            ? 'opacity-50 bg-slate-50'
+                            : !isTrending
+                            ? 'bg-slate-50/70'
+                            : 'bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            title="Drag to reorder"
+                            className="text-slate-400 hover:text-brand cursor-grab active:cursor-grabbing shrink-0"
+                            aria-hidden="true"
+                          >
+                            <GripVertical className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className={`font-semibold truncate ${isTrending ? 'text-[#111111]' : 'text-slate-400 line-through'}`}>
+                              <span className="font-mono text-xs text-brand mr-2 no-underline inline-block">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              {course.title}
+                            </p>
+                            <p className="text-xs text-slate-500">{course.category}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => toggleCourseTrending(course.id)}
+                            title={isTrending ? 'Shown in Top Trending Courses — click to hide' : 'Hidden from Top Trending Courses — click to show'}
+                            aria-pressed={isTrending}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+                              isTrending
+                                ? 'bg-accent text-[#111111]'
+                                : 'border border-slate-300 bg-white text-slate-500 hover:text-[#111111]'
+                            }`}
+                          >
+                            <Star className={`w-3 h-3 ${isTrending ? 'fill-current' : ''}`} aria-hidden="true" />
+                            <span className="hidden sm:inline">{isTrending ? 'Trending' : 'Hidden'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveCourse(idx, idx - 1)}
+                            disabled={idx === 0}
+                            aria-label={`Move ${course.title} up`}
+                            title="Move up"
+                            className="p-1.5 border border-slate-200 bg-white text-slate-600 hover:text-[#111111] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveCourse(idx, idx + 1)}
+                            disabled={idx === courseDraft.length - 1}
+                            aria-label={`Move ${course.title} down`}
+                            title="Move down"
+                            className="p-1.5 border border-slate-200 bg-white text-slate-600 hover:text-[#111111] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
 

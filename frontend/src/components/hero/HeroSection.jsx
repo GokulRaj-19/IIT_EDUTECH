@@ -5,16 +5,22 @@ export default function HeroSection() {
   const { courses, heroContent } = useCurriculum();
 
   return (
-    <section className="relative min-h-[calc(100vh-116px)] bg-white text-slate-900 flex flex-col justify-between border-b border-slate-200 overflow-hidden">
+    <section
+      className="relative min-h-[calc(100vh-116px)] bg-white text-slate-900 flex flex-col justify-between border-b border-slate-200 overflow-hidden"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at center, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0.08) 100%), url('/hero-bg.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
 
       {/* Centered Hero Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-6 text-center">
-        {/* Static Eyebrow Tagline with Subtle Angle Brackets */}
-        <div className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase text-brand">
-          <span className="text-brand/60 text-sm leading-none" aria-hidden="true">&lsaquo;</span>
-          <span>{heroContent.eyebrow}</span>
-          <span className="text-brand/60 text-sm leading-none" aria-hidden="true">&rsaquo;</span>
-        </div>
+        {/* Static Eyebrow Tagline */}
+        <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-brand">
+          {heroContent.eyebrow}
+        </p>
 
         {/* Display Headline with Brand Red Accent */}
         <h1 className="mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.12] text-slate-900">
@@ -54,7 +60,7 @@ export default function HeroSection() {
 
           <a
             href={heroContent.secondaryBtnLink || '#admissions'}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white border border-slate-200 hover:border-brand text-brand text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-accent hover:bg-accent-dark text-[#111111] text-sm font-bold shadow-xs transition-colors"
           >
             {heroContent.secondaryBtn}
           </a>
@@ -83,7 +89,9 @@ export default function HeroSection() {
             {[...courses, ...courses].map((course, idx) => (
               <a
                 key={`${course.id}-${idx}`}
-                href="#courses"
+                href={course.url || 'https://lms.inovatesolutiontechnology.in/courses'}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mx-8 text-sm font-medium text-slate-700 hover:text-brand whitespace-nowrap transition-colors"
               >
                 {course.title}

@@ -139,9 +139,9 @@ export default function WorkshopsPage() {
               >
                 <div>
                   <div className="bg-slate-900 text-white p-5">
-                    <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-brand text-white">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                       {ws.categoryLabel}
-                    </span>
+                    </p>
                     <h2 className="mt-3 text-base font-bold leading-snug">{ws.title}</h2>
                   </div>
 
